@@ -8,7 +8,7 @@ Bu proje, modern bir spor salonu (gym) web sitesi arayüzüdür. HTML ve CSS ağ
 
 > Proje Netlify üzerinden canlıya alınmıştır.
 
-🔗 **Canlı Site:** (Netlify linki eklenecek)
+🔗 **Canlı Site:** sportcentersevval.netlify.app
 
 ---
 
