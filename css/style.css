@@ -59,7 +59,7 @@ iframe {
 
 .nav-links {
   display: flex;
-  gap: 35px;
+  gap: 10px;
   list-style: none;
   margin-left: auto;
   align-items: center;
@@ -415,16 +415,40 @@ iframe {
 .bmi-result {
   position: relative;
 }
+.pointer {
+ position: absolute;
+  bottom: -15px;
+  left: 10%;              /* başlangıç */
+  width: 0;
+  height: 0;
 
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 15px solid orange;
+
+  transition: left 0.7s ease;
+}
 .bmi-result h3 {
   position: absolute;
-  top: -60px;          /* yukarı–aşağı ayarla */
-  left: 0%;
+  top: -65px;              /* yukarı-aşağı ayarı buradan */
+  left: 50%;
   transform: translateX(-50%);
   z-index: 5;
-  background: #fff;    /* yazı okunaklı olsun diye */
-  padding: 5px 15px;
-  font-weight: bold;
+  color: rgba(37, 107, 18, 0.8);
+  background: #fff;
+  padding: 6px 18px;
+  border-radius: 8px;
+  font-weight: 1000;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.result-box {
+position: relative;
+}
+.bmi-arrow {
+  opacity: 0;
+  transition: left 0.6s ease, opacity 0.4s ease;
 }
 .bmi-img {
   margin-top: -40px;
@@ -811,7 +835,6 @@ background: rgba(0,0,0,0.2);
   .container { padding: 0 16px; }
 
   /* 2. Header ve Navigasyon */
-  .nav-links { display: none; }
   .hero h1 { font-size: 32px; }
   .hero-content { max-width: 100%; }
 
