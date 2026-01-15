@@ -76,4 +76,62 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  /* ===== BMI CALCULATOR ===== */
+
+const heightInput = document.getElementById("height");
+const weightInput = document.getElementById("weight");
+const pointer = document.getElementById("bmi-pointer");
+const bmiText = document.querySelector(".bmi-result h3");
+
+function hesaplaBMI() {
+  const height = heightInput.value / 100;
+  const weight = weightInput.value;
+
+  if (!height || !weight) return;
+
+  const bmi = weight / (height * height);
+
+  let durum = "";
+  let left = "";
+
+  if (bmi < 18.5) {
+    durum = "Underweight";
+    left = "10%";
+  } else if (bmi < 25) {
+    durum = "Normal";
+    left = "30%";
+  } else if (bmi < 30) {
+    durum = "Overweight";
+    left = "50%";
+  } else if (bmi < 35) {
+    durum = "Obese";
+    left = "70%";
+  } else {
+    durum = "Extremely Obese";
+    left = "90%";
+  }
+
+  /* animasyon reset */
+  pointer.style.opacity = "0";
+  bmiText.style.opacity = "0";
+  
+
+  setTimeout(() => {
+    pointer.style.left = left;
+    pointer.style.opacity = "1";
+    bmiText.style.opacity = "1";
+    bmiText.innerHTML = `Your BMI<br>${bmi.toFixed(2)} (${durum})`;
+  }, 100);
+}
+
+
+[heightInput, weightInput].forEach(input => {
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      hesaplaBMI();
+    }
+  });
+});
+
+
 });
